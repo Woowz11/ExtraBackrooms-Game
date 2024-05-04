@@ -9,6 +9,7 @@
 class USpringArmComponent;
 class UCameraComponent;
 class UStaticMeshComponent;
+class UCharacterMovementComponent;
 
 UCLASS()
 class EXTRABACKROOMS_API APlayerBrain : public ACharacter
@@ -28,6 +29,9 @@ public:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Player")
 	UStaticMeshComponent* MeshComp;
 
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Player")
+	UCharacterMovementComponent* CharMoveComp;
+
 protected:
 
 	void MoveForward(float Value);
@@ -39,6 +43,9 @@ protected:
 	float BaseTurnRate;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Camera")
 	float BaseLookUpRate;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Player")
+	bool ShiftPressed;
 
 public:	
 	// Called every frame
